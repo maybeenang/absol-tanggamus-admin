@@ -124,12 +124,12 @@ const Beranda = () => {
 
   return (
     <>
-      <div className="w-4/5">
+      <div className="w-full max-w-6xl">
         <h1 className="font-bold text-xl pb-5 mt-9">DAFTAR JADWAL ABSEN</h1>
         <div className="">
           <div className="flex items-center gap-3 mb-4">
             <button
-              className="bg-green-500 px-8 py-2 text-white rounded-full hover:bg-green-600 transition-all"
+              className="bg-slate-800 px-6 py-3 text-white rounded-lg hover:bg-slate-900 transition-all"
               onClick={handleOpen}
             >
               Tambah Absen

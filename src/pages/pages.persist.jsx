@@ -22,7 +22,8 @@ export const PersisPage = () => {
       }
     };
 
-    return () => (!user?.accessToken ? verifyToken() : setLoading(false));
+    if (!user?.accessToken) verifyToken();
+    else setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
