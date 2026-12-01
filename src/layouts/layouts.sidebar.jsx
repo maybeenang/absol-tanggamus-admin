@@ -1,7 +1,6 @@
 import React from "react";
 import * as FaIcon from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import TanggamusLogo from "../assets/Lambang_Kabupaten_Tanggamus.png";
 import { logoutEndpoint } from "../helpers/api";
 import { useNotif } from "../hooks/useNotif";
 import { useAxiosPrivate } from "../hooks/useAxiosPrivate";
@@ -58,51 +57,16 @@ const SideBar = () => {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-center w-fit h-screen bg-orange-300 sticky top-0 float-left">
-        <div className="flex flex-row items-center justify-center w-full px-10 py-5 space-x-2">
-          <figure>
-            <img
-              className="w-44"
-              src={TanggamusLogo}
-              alt="Lambang_Kabupaten_Tanggamus.png"
-            />
-          </figure>
-        </div>
-        <div className="flex flex-col flex-1 items-start justify-items-start w-full">
-          <div className="flex flex-col flex-1 items-start justify-start w-full space-y-5 pt-10 px-5">
-            <NavLink
-              to={"/"}
-              className="flex flex-row items-center justify-start w-full px-5 py-2 gap-3 text-white rounded-md hover:bg-orange-200"
-            >
-              <FaIcon.FaHome />
-              Beranda
-            </NavLink>
-            <NavLink
-              to={"/pegawai"}
-              className="flex flex-row items-center justify-start w-full px-5 py-2 gap-3 text-white rounded-md hover:bg-orange-200"
-            >
-              <FaIcon.FaUsers />
-              Pegawai
-            </NavLink>
-          </div>
-          <div className="flex flex-col h-fit w-full justify-start items-start space-y-2 pb-10 px-5">
-            <NavLink
-              to={"/profil"}
-              className="flex flex-row items-center justify-start w-full px-5 py-2 gap-3 text-white rounded-md hover:bg-orange-200"
-            >
-              <FaIcon.FaUser />
-              Profil
-            </NavLink>
-            <button
-              onClick={handleLogout}
-              className="flex flex-row items-center justify-start w-full px-5 py-2 gap-3 text-white rounded-md hover:bg-orange-200"
-            >
-              <FaIcon.FaSignInAlt />
-              Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <aside className="sticky top-0 flex h-screen w-20 shrink-0 flex-col bg-slate-900 px-3 py-6 text-slate-200 md:w-64 md:px-5">
+        <div className="mb-12 flex items-center gap-3 px-1"><span className="brand-mark">R</span><div className="hidden md:block"><p className="font-bold text-white">Ruang Presensi</p><p className="text-xs text-slate-400">Portal administrator</p></div></div>
+        <p className="mb-3 hidden px-3 text-xs font-semibold uppercase tracking-widest text-slate-500 md:block">Menu utama</p>
+        <nav className="flex flex-1 flex-col gap-2">
+          <NavLink to="/" end className="nav-link"><FaIcon.FaHome /><span className="hidden md:inline">Beranda</span></NavLink>
+          <NavLink to="/pegawai" className="nav-link"><FaIcon.FaUsers /><span className="hidden md:inline">Pegawai</span></NavLink>
+        </nav>
+        <NavLink to="/profil" className="nav-link"><FaIcon.FaUser /><span className="hidden md:inline">Profil</span></NavLink>
+        <button onClick={handleLogout} className="nav-link"><FaIcon.FaSignOutAlt /><span className="hidden md:inline">Keluar</span></button>
+      </aside>
     </>
   );
 };

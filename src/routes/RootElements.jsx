@@ -8,13 +8,12 @@ export const RootElement = () => {
   const { user } = useUser();
 
   return user?.accessToken ? (
-    <>
+    <div className="flex min-h-screen">
       <SideBar />
-      <div className="flex flex-col px-5">
+      <div className="min-w-0 flex-1 px-5 md:px-10">
         <Outlet />
       </div>
-      {/* <Navigate to={"/login"} state={{ from: location }} /> */}
-    </>
+    </div>
   ) : (
     <Navigate to={"/login"} state={{ from: location }} replace />
   );

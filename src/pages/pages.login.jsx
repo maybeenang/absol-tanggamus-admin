@@ -53,7 +53,8 @@ export const Login = () => {
       }
     };
 
-    return () => (!user?.accessToken ? verifyToken() : setLoading(false));
+    if (!user?.accessToken) verifyToken();
+    else setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -61,18 +62,10 @@ export const Login = () => {
     <LoadingPage />
   ) : !user?.accessToken ? (
     <>
-      <div className="flex flex-col items-center justify-center w-full h-screen -mt-20 space-y-11 pb-10">
-        <div className="flex flex-row items-center justify-center space-x-2">
-          <figure>
-            <img
-              className="w-60"
-              src="./src/assets/Lambang_Kabupaten_Tanggamus.png"
-              alt="Lambang_Kabupaten_Tanggamus.png"
-            />
-          </figure>
-        </div>
-        <form className="flex flex-col space-y-5 w-96" onSubmit={handleSubmit}>
-          <h1 className="text-xl font-medium">Login Admin</h1>
+      <div className="flex min-h-screen flex-col items-center justify-center px-6 py-12">
+        <div className="mb-8 flex items-center gap-3"><span className="brand-mark">R</span><div><div className="font-bold text-slate-800">Ruang Presensi</div><div className="text-sm text-slate-500">Ruang kerja tim Anda</div></div></div>
+        <form className="flex w-full max-w-md flex-col space-y-5 rounded-xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/60" onSubmit={handleSubmit}>
+          <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500">Portal administrator</p><h1 className="text-2xl font-semibold text-slate-900">Selamat datang kembali</h1><p className="mt-2 text-sm text-slate-500">Masuk untuk mengelola kehadiran tim.</p></div>
           <InputColumn
             type="number"
             placeholder="NIP"
